@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIC-TAC-TOE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1 class="game-title">TIC-TAC-TOE</h1>
+    </header>
+
+    <!-- Mode Selection Screen -->
+    <section id="menu-screen" class="screen active" aria-label="Mode Selection">
+      <p class="subtitle">Select a game mode</p>
+      <div class="mode-buttons">
+        <button id="btn-mode-ai" class="btn btn-primary" type="button">PLAY WITH AI</button>
+        <button id="btn-mode-multiplayer" class="btn btn-primary" type="button">MULTIPLAYER</button>
+        <button id="btn-mode-practice" class="btn btn-primary" type="button">PRACTICE</button>
+      </div>
+    </section>
+
+    <!-- Active Game Screen -->
+    <section id="game-screen" class="screen" aria-label="Game Board" hidden>
+      <!-- Scoreboard (hidden in Practice mode) -->
+      <div id="scoreboard" class="scoreboard" aria-label="Scoreboard">
+        <div class="score-item">
+          <span class="score-label symbol-x">X</span>
+          <span id="score-x" class="score-value">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">DRAWS</span>
+          <span id="score-draws" class="score-value">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label symbol-o">O</span>
+          <span id="score-o" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- Practice Mode Controls (visible only in Practice mode) -->
+      <div id="practice-controls" class="practice-controls" hidden>
+        <div class="symbol-picker" role="group" aria-label="Select symbol to place">
+          <span class="control-label">SYMBOL</span>
+          <button id="btn-pick-x" class="btn btn-chip active" type="button" data-symbol="X">X</button>
+          <button id="btn-pick-o" class="btn btn-chip" type="button" data-symbol="O">O</button>
+        </div>
+        <label class="toggle-control" for="toggle-win-detection">
+          <input id="toggle-win-detection" type="checkbox" />
+          <span class="toggle-label">WIN DETECTION</span>
+        </label>
+      </div>
+
+      <!-- Turn & Result Indicator -->
+      <div id="status-message" class="status-message" role="status" aria-live="polite">
+        YOUR TURN
+      </div>
+
+      <!-- 3x3 Game Board -->
+      <div id="game-board" class="game-board" role="grid" aria-label="Tic-Tac-Toe 3 by 3 grid">
+        <button class="cell" type="button" data-index="0" aria-label="Row 1, Column 1, empty"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Row 1, Column 2, empty"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Row 1, Column 3, empty"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Row 2, Column 1, empty"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Row 2, Column 2, empty"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Row 2, Column 3, empty"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Row 3, Column 1, empty"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Row 3, Column 2, empty"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Row 3, Column 3, empty"></button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="game-actions">
+        <button id="btn-restart" class="btn btn-secondary" type="button">RESTART</button>
+        <button id="btn-menu" class="btn btn-ghost" type="button">BACK TO MENU</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

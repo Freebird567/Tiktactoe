@@ -1,0 +1,376 @@
+/* Strict Minimalist Palette */
+:root {
+  --bg-page: #111111;
+  --bg-board: #000000;
+  --color-x: #FF3333;
+  --color-o: #FFFFFF;
+  --color-text-secondary: #AAAAAA;
+  --color-grid-line: #2E2E2E;
+  --color-surface: #1A1A1A;
+  --color-surface-hover: #242424;
+  --color-border: #333333;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-page);
+  color: var(--color-o);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.game-title {
+  font-size: clamp(1.85rem, 5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-o);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* Buttons */
+.mode-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-o);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 14px 20px;
+  border-radius: 6px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-text-secondary);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-o);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  width: 100%;
+}
+
+.btn-secondary {
+  flex: 1;
+}
+
+.btn-ghost {
+  flex: 1;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover {
+  color: var(--color-o);
+  background-color: var(--color-surface);
+}
+
+/* Scoreboard */
+.scoreboard {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.scoreboard[hidden] {
+  display: none;
+}
+
+.score-item {
+  background-color: var(--bg-board);
+  border: 1px solid var(--color-grid-line);
+  border-radius: 6px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+.score-label.symbol-x {
+  color: var(--color-x);
+}
+
+.score-label.symbol-o {
+  color: var(--color-o);
+}
+
+.score-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* Practice Controls */
+.practice-controls {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-board);
+  border: 1px solid var(--color-grid-line);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.practice-controls[hidden] {
+  display: none;
+}
+
+.symbol-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.btn-chip {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+.btn-chip[data-symbol="X"].active {
+  border-color: var(--color-x);
+  color: var(--color-x);
+}
+
+.btn-chip[data-symbol="O"].active {
+  border-color: var(--color-o);
+  color: var(--color-o);
+}
+
+.toggle-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-control input {
+  accent-color: var(--color-x);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.toggle-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* Status Message */
+.status-message {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-text-secondary);
+  min-height: 1.5rem;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.status-message.win-x {
+  color: var(--color-x);
+}
+
+.status-message.win-o {
+  color: var(--color-o);
+}
+
+.status-message.draw {
+  color: var(--color-text-secondary);
+}
+
+/* 3x3 Game Board */
+.game-board {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-grid-line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.cell {
+  background-color: var(--bg-board);
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(2.8rem, 12vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.16s ease, transform 0.1s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background-color: #0E0E0E;
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--color-text-secondary);
+  outline-offset: -3px;
+}
+
+.cell.symbol-x {
+  color: var(--color-x);
+}
+
+.cell.symbol-o {
+  color: var(--color-o);
+}
+
+.cell.placed {
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cell.winning-x {
+  background-color: rgba(255, 51, 51, 0.16);
+  animation: winPulse 0.45s ease forwards;
+}
+
+.cell.winning-o {
+  background-color: rgba(255, 255, 255, 0.14);
+  animation: winPulse 0.45s ease forwards;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes winPulse {
+  0% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Action Buttons */
+.game-actions {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  gap: 12px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 400px) {
+  .app-container {
+    gap: 18px;
+  }
+
+  .practice-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-actions {
+    flex-direction: column;
+  }
+}
